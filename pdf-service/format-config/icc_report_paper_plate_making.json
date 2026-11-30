@@ -1,5 +1,5 @@
 {
-  "key": "icc_report_light_manufacturing",
+  "key": "icc_report_paper_plate_making",
   "config": {
     "content": [
       {
@@ -170,7 +170,7 @@
                 "style": "fieldLabel"
               },
               {
-                "text": "Light Manufacturing"
+                "text": "Paper Plate Making"
               }
             ],
             [
@@ -602,39 +602,6 @@
             ],
             [
               {
-                "text": "Lightning Protection",
-                "style": "groupHeader",
-                "colSpan": 5
-              },
-              {
-                "text": ""
-              },
-              {
-                "text": ""
-              },
-              {
-                "text": ""
-              },
-              {
-                "text": ""
-              }
-            ],
-            [
-              "27",
-              "{{bom_lightning_protection_1_product}}",
-              "{{bom_lightning_protection_1_make}}",
-              "{{bom_lightning_protection_1_capacity}}",
-              "{{bom_lightning_protection_1_quantity}}"
-            ],
-            [
-              "28",
-              "{{bom_lightning_protection_2_product}}",
-              "{{bom_lightning_protection_2_make}}",
-              "{{bom_lightning_protection_2_capacity}}",
-              "{{bom_lightning_protection_2_quantity}}"
-            ],
-            [
-              {
                 "text": "Earthing",
                 "style": "groupHeader",
                 "colSpan": 5
@@ -653,11 +620,25 @@
               }
             ],
             [
+              "27",
+              "{{bom_earthing_1_product}}",
+              "{{bom_earthing_1_make}}",
+              "{{bom_earthing_1_capacity}}",
+              "{{bom_earthing_1_quantity}}"
+            ],
+            [
+              "28",
+              "{{bom_earthing_2_product}}",
+              "{{bom_earthing_2_make}}",
+              "{{bom_earthing_2_capacity}}",
+              "{{bom_earthing_2_quantity}}"
+            ],
+            [
               "29",
-              "{{bom_earthing_product}}",
-              "{{bom_earthing_make}}",
-              "{{bom_earthing_capacity}}",
-              "{{bom_earthing_quantity}}"
+              "{{bom_earthing_3_product}}",
+              "{{bom_earthing_3_make}}",
+              "{{bom_earthing_3_capacity}}",
+              "{{bom_earthing_3_quantity}}"
             ],
             [
               {
