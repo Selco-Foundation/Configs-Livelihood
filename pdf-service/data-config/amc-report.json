@@ -1,11 +1,11 @@
 {
   "key": "amc-report",
   "DataConfigs": {
-    "serviceName": "rainmaker-tl",
-    "version": "1.0.0",
+    "serviceName": "rainmaker-livelihood-amc",
+    "version": "3.0.0",
     "baseKeyPath": "$.amc",
     "entityIdPath": "$.amc.report_id",
-    "isCommonTableBorderRequired": true,
+    "isCommonTableBorderRequired": false,
     "mappings": [
       {
         "topic": "amc-pdf-generation",
@@ -13,64 +13,485 @@
         "mappings": [
           {
             "direct": [
-              { "variable": "servicePersonName",        "value": { "path": "$.service_person_name" } },
-              { "variable": "servicePersonContact",     "value": { "path": "$.service_person_contact" } },
-
-              { "variable": "check_solar_panels_cleaned", "value": { "path": "$.check_solar_panels_cleaned" } },
-
-              { "variable": "check_mounting_structure", "value": { "path": "$.check_mounting_structure" } },
-              { "variable": "check_cables_panels",      "value": { "path": "$.check_cables_panels" } },
-
-              { "variable": "check_inverter_cleaned",   "value": { "path": "$.check_inverter_cleaned" } },
-              { "variable": "check_inverter_cables",    "value": { "path": "$.check_inverter_cables" } },
-
-              { "variable": "check_battery_connections","value": { "path": "$.check_battery_connections" } },
-              { "variable": "check_battery_jelly",      "value": { "path": "$.check_battery_jelly" } },
-              { "variable": "check_battery_water",      "value": { "path": "$.check_battery_water" } },
-              { "variable": "check_battery_backup",     "value": { "path": "$.check_battery_backup" } },
-              { "variable": "check_battery_cleaned",    "value": { "path": "$.check_battery_cleaned" } },
-              { "variable": "check_battery_corrosion",  "value": { "path": "$.check_battery_corrosion" } },
-
-              { "variable": "check_earthing",           "value": { "path": "$.check_earthing" } },
-              { "variable": "check_surge",              "value": { "path": "$.check_surge" } },
-              { "variable": "check_earthing_pits",           "value": { "path": "$.check_earthing_pits" } },
-              { "variable": "check_earthing_cables",              "value": { "path": "$.check_earthing_cables" } },
-
-
-              { "variable": "check_lightning_arrestor", "value": { "path": "$.check_lightning_arrestor" } },
-              { "variable": "check_gipb",               "value": { "path": "$.check_gipb" } },
-              { "variable": "check_ajb",                "value": { "path": "$.check_ajb" } },
-              { "variable": "check_changeover",         "value": { "path": "$.check_changeover" } },
-
-              { "variable": "check_solar_array",        "value": { "path": "$.check_solar_array" } },
-              { "variable": "check_general_condition",  "value": { "path": "$.check_general_condition" } },
-
-              { "variable": "battery_bank_voltage",     "value": { "path": "$.battery_bank_voltage" } },
-              { "variable": "inverter_reading",         "value": { "path": "$.inverter_reading" } },
-
-              { "variable": "panel_string_1",           "value": { "path": "$.panel_string_1" } },
-              { "variable": "panel_string_2",           "value": { "path": "$.panel_string_2" } },
-              { "variable": "panel_string_3",           "value": { "path": "$.panel_string_3" } },
-              { "variable": "panel_string_4",           "value": { "path": "$.panel_string_4" } },
-              { "variable": "panel_string_5",           "value": { "path": "$.panel_string_5" } },
-
-              { "variable": "faults_observed",          "value": { "path": "$.faults_observed" } },
-              { "variable": "immediate_fix_done",       "value": { "path": "$.immediate_fix_done" } },
-              { "variable": "parts_repaired",           "value": { "path": "$.parts_repaired" } },
-              { "variable": "informed_CRM",             "value": { "path": "$.informed_CRM" } },
-
-              { "variable": "service_person_remarks",   "value": { "path": "$.service_person_remarks" } },
-              { "variable": "health_staff_remarks",         "value": { "path": "$.health_staff_remarks" } },
-
-              { "variable": "img1_taken",               "value": { "path": "$.img1_taken" } }
-            ],
-            "externalApi": [],
-            "derived": [],
-            "qrcode": [
               {
-                "variable": "amc_qr",
-                "text": "AMC-{{servicePersonContact}}",
-                "localisation": false
+                "variable": "report_id",
+                "value": {
+                  "path": "$.report_id"
+                }
+              },
+              {
+                "variable": "vendor_name",
+                "value": {
+                  "path": "$.vendor_name"
+                }
+              },
+              {
+                "variable": "visit_date",
+                "value": {
+                  "path": "$.visit_date"
+                }
+              },
+              {
+                "variable": "service_by",
+                "value": {
+                  "path": "$.service_by"
+                }
+              },
+              {
+                "variable": "service_by_phone",
+                "value": {
+                  "path": "$.service_by_phone"
+                }
+              },
+              {
+                "variable": "end_user_name",
+                "value": {
+                  "path": "$.end_user_name"
+                }
+              },
+              {
+                "variable": "end_user_phone",
+                "value": {
+                  "path": "$.end_user_phone"
+                }
+              },
+              {
+                "variable": "installation_date",
+                "value": {
+                  "path": "$.installation_date"
+                }
+              },
+              {
+                "variable": "block",
+                "value": {
+                  "path": "$.block"
+                }
+              },
+              {
+                "variable": "district",
+                "value": {
+                  "path": "$.district"
+                }
+              },
+              {
+                "variable": "pin_code",
+                "value": {
+                  "path": "$.pin_code"
+                }
+              },
+              {
+                "variable": "purchase_order_number",
+                "value": {
+                  "path": "$.purchase_order_number"
+                }
+              },
+              {
+                "variable": "pcu_priority",
+                "value": {
+                  "path": "$.pcu_priority"
+                }
+              },
+              {
+                "variable": "panels_per_string",
+                "value": {
+                  "path": "$.panels_per_string"
+                }
+              },
+              {
+                "variable": "obs_1",
+                "value": {
+                  "path": "$.obs_1"
+                }
+              },
+              {
+                "variable": "obs_1_style",
+                "value": {
+                  "path": "$.obs_1_style"
+                }
+              },
+              {
+                "variable": "obs_2",
+                "value": {
+                  "path": "$.obs_2"
+                }
+              },
+              {
+                "variable": "obs_2_style",
+                "value": {
+                  "path": "$.obs_2_style"
+                }
+              },
+              {
+                "variable": "obs_3",
+                "value": {
+                  "path": "$.obs_3"
+                }
+              },
+              {
+                "variable": "obs_3_style",
+                "value": {
+                  "path": "$.obs_3_style"
+                }
+              },
+              {
+                "variable": "obs_4",
+                "value": {
+                  "path": "$.obs_4"
+                }
+              },
+              {
+                "variable": "obs_4_style",
+                "value": {
+                  "path": "$.obs_4_style"
+                }
+              },
+              {
+                "variable": "obs_5",
+                "value": {
+                  "path": "$.obs_5"
+                }
+              },
+              {
+                "variable": "obs_5_style",
+                "value": {
+                  "path": "$.obs_5_style"
+                }
+              },
+              {
+                "variable": "obs_6",
+                "value": {
+                  "path": "$.obs_6"
+                }
+              },
+              {
+                "variable": "obs_6_style",
+                "value": {
+                  "path": "$.obs_6_style"
+                }
+              },
+              {
+                "variable": "obs_7",
+                "value": {
+                  "path": "$.obs_7"
+                }
+              },
+              {
+                "variable": "obs_7_style",
+                "value": {
+                  "path": "$.obs_7_style"
+                }
+              },
+              {
+                "variable": "obs_8",
+                "value": {
+                  "path": "$.obs_8"
+                }
+              },
+              {
+                "variable": "obs_8_style",
+                "value": {
+                  "path": "$.obs_8_style"
+                }
+              },
+              {
+                "variable": "obs_9",
+                "value": {
+                  "path": "$.obs_9"
+                }
+              },
+              {
+                "variable": "obs_9_style",
+                "value": {
+                  "path": "$.obs_9_style"
+                }
+              },
+              {
+                "variable": "obs_10",
+                "value": {
+                  "path": "$.obs_10"
+                }
+              },
+              {
+                "variable": "obs_10_style",
+                "value": {
+                  "path": "$.obs_10_style"
+                }
+              },
+              {
+                "variable": "obs_11",
+                "value": {
+                  "path": "$.obs_11"
+                }
+              },
+              {
+                "variable": "obs_11_style",
+                "value": {
+                  "path": "$.obs_11_style"
+                }
+              },
+              {
+                "variable": "obs_12",
+                "value": {
+                  "path": "$.obs_12"
+                }
+              },
+              {
+                "variable": "obs_12_style",
+                "value": {
+                  "path": "$.obs_12_style"
+                }
+              },
+              {
+                "variable": "obs_13",
+                "value": {
+                  "path": "$.obs_13"
+                }
+              },
+              {
+                "variable": "obs_13_style",
+                "value": {
+                  "path": "$.obs_13_style"
+                }
+              },
+              {
+                "variable": "obs_14",
+                "value": {
+                  "path": "$.obs_14"
+                }
+              },
+              {
+                "variable": "obs_14_style",
+                "value": {
+                  "path": "$.obs_14_style"
+                }
+              },
+              {
+                "variable": "obs_15",
+                "value": {
+                  "path": "$.obs_15"
+                }
+              },
+              {
+                "variable": "obs_15_style",
+                "value": {
+                  "path": "$.obs_15_style"
+                }
+              },
+              {
+                "variable": "obs_16",
+                "value": {
+                  "path": "$.obs_16"
+                }
+              },
+              {
+                "variable": "obs_16_style",
+                "value": {
+                  "path": "$.obs_16_style"
+                }
+              },
+              {
+                "variable": "obs_17",
+                "value": {
+                  "path": "$.obs_17"
+                }
+              },
+              {
+                "variable": "obs_17_style",
+                "value": {
+                  "path": "$.obs_17_style"
+                }
+              },
+              {
+                "variable": "obs_18",
+                "value": {
+                  "path": "$.obs_18"
+                }
+              },
+              {
+                "variable": "obs_18_style",
+                "value": {
+                  "path": "$.obs_18_style"
+                }
+              },
+              {
+                "variable": "obs_19",
+                "value": {
+                  "path": "$.obs_19"
+                }
+              },
+              {
+                "variable": "obs_19_style",
+                "value": {
+                  "path": "$.obs_19_style"
+                }
+              },
+              {
+                "variable": "vendor_remarks",
+                "value": {
+                  "path": "$.vendor_remarks"
+                }
+              },
+              {
+                "variable": "end_user_remarks",
+                "value": {
+                  "path": "$.end_user_remarks"
+                }
+              },
+              {
+                "variable": "verified_at",
+                "value": {
+                  "path": "$.verified_at"
+                }
+              },
+              {
+                "variable": "verification_status",
+                "value": {
+                  "path": "$.verification_status"
+                }
+              },
+              {
+                "variable": "verification_id",
+                "value": {
+                  "path": "$.verification_id"
+                }
+              },
+              {
+                "variable": "technician_mobile",
+                "value": {
+                  "path": "$.technician_mobile"
+                }
+              },
+              {
+                "variable": "submitted_at",
+                "value": {
+                  "path": "$.submitted_at"
+                }
+              },
+              {
+                "variable": "reading_rows",
+                "value": {
+                  "path": "$.reading_rows.*"
+                },
+                "type": "array",
+                "format": {
+                  "type": "string",
+                  "scema": [
+                    {
+                      "variable": "no",
+                      "value": "no",
+                      "type": "string"
+                    },
+                    {
+                      "variable": "label",
+                      "value": "label",
+                      "type": "string"
+                    },
+                    {
+                      "variable": "value",
+                      "value": "value",
+                      "type": "string"
+                    },
+                    {
+                      "variable": "style",
+                      "value": "style",
+                      "type": "string"
+                    },
+                    {
+                      "variable": "photo",
+                      "value": "photo",
+                      "type": "string"
+                    },
+                    {
+                      "variable": "p_ne_pcu",
+                      "value": "p_ne_pcu",
+                      "type": "string"
+                    },
+                    {
+                      "variable": "p_ne_grid",
+                      "value": "p_ne_grid",
+                      "type": "string"
+                    },
+                    {
+                      "variable": "p_solar_spd",
+                      "value": "p_solar_spd",
+                      "type": "string"
+                    },
+                    {
+                      "variable": "p_grid_spd",
+                      "value": "p_grid_spd",
+                      "type": "string"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "externalAPI": [
+              {
+                "path": "http://egov-filestore.core:8080/filestore/v1/files/url",
+                "queryParam": "tenantId=$.tenantId,fileStoreIds=$.photo_verification_id",
+                "apiRequest": null,
+                "requesttype": "GET",
+                "responseMapping": [
+                  {
+                    "variable": "photo_verification",
+                    "value": "$.fileStoreIds[0].url",
+                    "type": "image"
+                  }
+                ]
+              },
+              {
+                "path": "http://egov-filestore.core:8080/filestore/v1/files/url",
+                "queryParam": "tenantId=$.tenantId,fileStoreIds=$.photo_ne_pcu_id",
+                "apiRequest": null,
+                "requesttype": "GET",
+                "responseMapping": [
+                  {
+                    "variable": "photo_ne_pcu",
+                    "value": "$.fileStoreIds[0].url",
+                    "type": "image"
+                  }
+                ]
+              },
+              {
+                "path": "http://egov-filestore.core:8080/filestore/v1/files/url",
+                "queryParam": "tenantId=$.tenantId,fileStoreIds=$.photo_ne_grid_id",
+                "apiRequest": null,
+                "requesttype": "GET",
+                "responseMapping": [
+                  {
+                    "variable": "photo_ne_grid",
+                    "value": "$.fileStoreIds[0].url",
+                    "type": "image"
+                  }
+                ]
+              },
+              {
+                "path": "http://egov-filestore.core:8080/filestore/v1/files/url",
+                "queryParam": "tenantId=$.tenantId,fileStoreIds=$.photo_solar_spd_id",
+                "apiRequest": null,
+                "requesttype": "GET",
+                "responseMapping": [
+                  {
+                    "variable": "photo_solar_spd",
+                    "value": "$.fileStoreIds[0].url",
+                    "type": "image"
+                  }
+                ]
+              },
+              {
+                "path": "http://egov-filestore.core:8080/filestore/v1/files/url",
+                "queryParam": "tenantId=$.tenantId,fileStoreIds=$.photo_grid_spd_id",
+                "apiRequest": null,
+                "requesttype": "GET",
+                "responseMapping": [
+                  {
+                    "variable": "photo_grid_spd",
+                    "value": "$.fileStoreIds[0].url",
+                    "type": "image"
+                  }
+                ]
               }
             ]
           }
