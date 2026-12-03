@@ -1034,47 +1034,6 @@
         "layout": ""
       },
       {
-        "text": "Battery Bank Parameters (With Grid OFF & Load ON)",
-        "style": "subHeader"
-      },
-      {
-        "table": {
-          "headerRows": 1,
-          "widths": [
-            "*",
-            120,
-            60
-          ],
-          "body": [
-            [
-              {
-                "text": "Particulars",
-                "style": "tableHeader"
-              },
-              {
-                "text": "Measured Value",
-                "style": "tableHeader"
-              },
-              {
-                "text": "Unit",
-                "style": "tableHeader"
-              }
-            ],
-            [
-              "Battery Bank Voltage",
-              "N/A (batteryless)",
-              "V"
-            ],
-            [
-              "Battery Bank Current",
-              "N/A (batteryless)",
-              "A"
-            ]
-          ]
-        },
-        "layout": ""
-      },
-      {
         "text": "PCU/Inverter Parameters (1-Phase / 3-Phase as applicable)",
         "style": "subHeader"
       },
@@ -1163,15 +1122,6 @@
               },
               {
                 "text": "{{system_grid_export_feature}}"
-              }
-            ],
-            [
-              {
-                "text": "Battery Settings (Ah / Type)",
-                "style": "fieldLabel"
-              },
-              {
-                "text": "N/A (batteryless)"
               }
             ],
             [
