@@ -3,7 +3,7 @@
 # Producers (each message is a single flat UserAnalyticsEvent, indexed as-is, id = event_id):
 #   - egov-user: LOGIN_SUCCESS / LOGIN_FAILED (LoginAnalyticsService), with channel, device_type, os,
 #     browser and failure_reason.
-#   - im-services: INCIDENT_ACTION on every Livelihood incident create / workflow action
+#   - im-services: TICKET_CREATED on Livelihood incident create, TICKET_UPDATED on each workflow action
 #     (UserAnalyticsService), with action, from_status and to_status.
 #   - amc-scheduler-service: AMC events (AmcAnalyticsService).
 # Only END_USER, VENDOR and PROGRAM_POC users are published by egov-user and im-services.
