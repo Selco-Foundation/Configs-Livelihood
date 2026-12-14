@@ -1,0 +1,96 @@
+# user-analytics-event -> user-analytics-report (Livelihood platform usage).
+#
+# Producers (each message is a single flat UserAnalyticsEvent, indexed as-is, id = event_id):
+#   - egov-user: LOGIN_SUCCESS / LOGIN_FAILED (LoginAnalyticsService), with channel, device_type, os,
+#     browser and failure_reason.
+#   - im-services: INCIDENT_ACTION on every Livelihood incident create / workflow action
+#     (UserAnalyticsService), with action, from_status and to_status.
+#   - amc-scheduler-service: AMC events (AmcAnalyticsService).
+# Only END_USER, VENDOR and PROGRAM_POC users are published by egov-user and im-services.
+ServiceMaps:
+  serviceName: User Analytics Report Indexer
+  version: 1.0.0
+  mappings:
+    - topic: user-analytics-event
+      configKey: INDEX
+      indexes:
+        - name: user-analytics-report
+          type: general
+          id: $.event_id
+          jsonPath: $
+          timeStampField: $.event_time
+          fieldsToBeMasked:
+            [
+              "$.user.mobileNumber",
+              "$.user.emailId",
+            ]
+          customJsonMapping:
+            indexMapping:
+              {
+                "Data":
+                  {
+                    "event_id": "",
+                    "event_type": "",
+                    "event_time": "",
+                    "application": "",
+                    "user": {},
+                    "system_role": "",
+                    "primary_role": "",
+                    "user_category": "",
+                    "state": "",
+                    "module": "",
+                    "entity_id": "",
+                    "entity_type": "",
+                    "channel": "",
+                    "device_type": "",
+                    "os": "",
+                    "browser": "",
+                    "failure_reason": "",
+                    "action": "",
+                    "from_status": "",
+                    "to_status": "",
+                  },
+              }
+            fieldMapping:
+              - inJsonPath: $.event_id
+                outJsonPath: $.Data.event_id
+              - inJsonPath: $.event_type
+                outJsonPath: $.Data.event_type
+              - inJsonPath: $.event_time
+                outJsonPath: $.Data.event_time
+              - inJsonPath: $.application
+                outJsonPath: $.Data.application
+              - inJsonPath: $.user
+                outJsonPath: $.Data.user
+              - inJsonPath: $.system_role
+                outJsonPath: $.Data.system_role
+              - inJsonPath: $.primary_role
+                outJsonPath: $.Data.primary_role
+              - inJsonPath: $.user_category
+                outJsonPath: $.Data.user_category
+              - inJsonPath: $.state
+                outJsonPath: $.Data.state
+              - inJsonPath: $.module
+                outJsonPath: $.Data.module
+              - inJsonPath: $.entity_id
+                outJsonPath: $.Data.entity_id
+              - inJsonPath: $.entity_type
+                outJsonPath: $.Data.entity_type
+              - inJsonPath: $.channel
+                outJsonPath: $.Data.channel
+              - inJsonPath: $.device_type
+                outJsonPath: $.Data.device_type
+              - inJsonPath: $.os
+                outJsonPath: $.Data.os
+              - inJsonPath: $.browser
+                outJsonPath: $.Data.browser
+              - inJsonPath: $.failure_reason
+                outJsonPath: $.Data.failure_reason
+              - inJsonPath: $.action
+                outJsonPath: $.Data.action
+              - inJsonPath: $.from_status
+                outJsonPath: $.Data.from_status
+              - inJsonPath: $.to_status
+                outJsonPath: $.Data.to_status
+              - inJsonPath: $.@timestamp
+                outJsonPath: $.Data.@timestamp
