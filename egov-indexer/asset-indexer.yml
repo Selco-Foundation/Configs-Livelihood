@@ -1,0 +1,105 @@
+# save-asset-indexer -> asset-index-v1 (one document per top-level asset, units are not indexed).
+#
+# Producer: asset-registry AssetIndexService. Each message is { "assets": [ AssetIndex, ... ] }, indexed in
+# bulk with id = assetId, so a later message for the same asset replaces its document.
+#   - after asset _create, _update and vendor/_update;
+#   - from POST /asset-registry/v1/asset/_reindex-index, which health-facility-registry calls after a facility
+#     (end user) update and vendor-registry calls after an organisation update.
+# endUser.pocPhone is stored in full on purpose (not masked).
+# location.geoPoint is "lat,lon": create the index with a geo_point mapping before the first message.
+ServiceMaps:
+  serviceName: Asset Indexer
+  version: 1.0.0
+  mappings:
+    - topic: save-asset-indexer
+      configKey: INDEX
+      indexes:
+        - name: asset-index-v1
+          type: general
+          isBulk: true
+          id: $.assetId
+          jsonPath: $.assets.*
+          timeStampField: $.syncedTime
+          fieldsToBeMasked: []
+          customJsonMapping:
+            indexMapping:
+              {
+                "Data":
+                  {
+                    "assetId": "",
+                    "tenantId": "",
+                    "name": "",
+                    "system": "",
+                    "assetTypeId": "",
+                    "brandId": "",
+                    "modelNumber": "",
+                    "serialNumber": "",
+                    "itemCode": "",
+                    "wfStatus": "",
+                    "isActive": "",
+                    "isOperational": "",
+                    "isOnmReady": "",
+                    "warrantyStartDate": "",
+                    "warrantyDuration": "",
+                    "warrantyEndDate": "",
+                    "boundaryCode": "",
+                    "createdBy": "",
+                    "createdTime": "",
+                    "lastModifiedTime": "",
+                    "endUser": {},
+                    "location": {},
+                    "vendor": {},
+                    "syncedTime": "",
+                  },
+              }
+            fieldMapping:
+              - inJsonPath: $.assetId
+                outJsonPath: $.Data.assetId
+              - inJsonPath: $.tenantId
+                outJsonPath: $.Data.tenantId
+              - inJsonPath: $.name
+                outJsonPath: $.Data.name
+              - inJsonPath: $.system
+                outJsonPath: $.Data.system
+              - inJsonPath: $.assetTypeId
+                outJsonPath: $.Data.assetTypeId
+              - inJsonPath: $.brandId
+                outJsonPath: $.Data.brandId
+              - inJsonPath: $.modelNumber
+                outJsonPath: $.Data.modelNumber
+              - inJsonPath: $.serialNumber
+                outJsonPath: $.Data.serialNumber
+              - inJsonPath: $.itemCode
+                outJsonPath: $.Data.itemCode
+              - inJsonPath: $.wfStatus
+                outJsonPath: $.Data.wfStatus
+              - inJsonPath: $.isActive
+                outJsonPath: $.Data.isActive
+              - inJsonPath: $.isOperational
+                outJsonPath: $.Data.isOperational
+              - inJsonPath: $.isOnmReady
+                outJsonPath: $.Data.isOnmReady
+              - inJsonPath: $.warrantyStartDate
+                outJsonPath: $.Data.warrantyStartDate
+              - inJsonPath: $.warrantyDuration
+                outJsonPath: $.Data.warrantyDuration
+              - inJsonPath: $.warrantyEndDate
+                outJsonPath: $.Data.warrantyEndDate
+              - inJsonPath: $.boundaryCode
+                outJsonPath: $.Data.boundaryCode
+              - inJsonPath: $.createdBy
+                outJsonPath: $.Data.createdBy
+              - inJsonPath: $.createdTime
+                outJsonPath: $.Data.createdTime
+              - inJsonPath: $.lastModifiedTime
+                outJsonPath: $.Data.lastModifiedTime
+              - inJsonPath: $.endUser
+                outJsonPath: $.Data.endUser
+              - inJsonPath: $.location
+                outJsonPath: $.Data.location
+              - inJsonPath: $.vendor
+                outJsonPath: $.Data.vendor
+              - inJsonPath: $.syncedTime
+                outJsonPath: $.Data.syncedTime
+              - inJsonPath: $.@timestamp
+                outJsonPath: $.Data.@timestamp
