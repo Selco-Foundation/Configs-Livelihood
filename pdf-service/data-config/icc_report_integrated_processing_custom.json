@@ -152,51 +152,27 @@
                 }
               },
               {
-                "variable": "bom_battery_1_product",
+                "variable": "bom_battery_product",
                 "value": {
-                  "path": "$.bom_battery_1_product"
+                  "path": "$.bom_battery_product"
                 }
               },
               {
-                "variable": "bom_battery_1_make",
+                "variable": "bom_battery_make",
                 "value": {
-                  "path": "$.bom_battery_1_make"
+                  "path": "$.bom_battery_make"
                 }
               },
               {
-                "variable": "bom_battery_1_capacity",
+                "variable": "bom_battery_capacity",
                 "value": {
-                  "path": "$.bom_battery_1_capacity"
+                  "path": "$.bom_battery_capacity"
                 }
               },
               {
-                "variable": "bom_battery_1_quantity",
+                "variable": "bom_battery_quantity",
                 "value": {
-                  "path": "$.bom_battery_1_quantity"
-                }
-              },
-              {
-                "variable": "bom_battery_2_product",
-                "value": {
-                  "path": "$.bom_battery_2_product"
-                }
-              },
-              {
-                "variable": "bom_battery_2_make",
-                "value": {
-                  "path": "$.bom_battery_2_make"
-                }
-              },
-              {
-                "variable": "bom_battery_2_capacity",
-                "value": {
-                  "path": "$.bom_battery_2_capacity"
-                }
-              },
-              {
-                "variable": "bom_battery_2_quantity",
-                "value": {
-                  "path": "$.bom_battery_2_quantity"
+                  "path": "$.bom_battery_quantity"
                 }
               },
               {
@@ -269,6 +245,30 @@
                 "variable": "bom_junction_protection_box_2_quantity",
                 "value": {
                   "path": "$.bom_junction_protection_box_2_quantity"
+                }
+              },
+              {
+                "variable": "bom_rack_enclosure_product",
+                "value": {
+                  "path": "$.bom_rack_enclosure_product"
+                }
+              },
+              {
+                "variable": "bom_rack_enclosure_make",
+                "value": {
+                  "path": "$.bom_rack_enclosure_make"
+                }
+              },
+              {
+                "variable": "bom_rack_enclosure_capacity",
+                "value": {
+                  "path": "$.bom_rack_enclosure_capacity"
+                }
+              },
+              {
+                "variable": "bom_rack_enclosure_quantity",
+                "value": {
+                  "path": "$.bom_rack_enclosure_quantity"
                 }
               },
               {
