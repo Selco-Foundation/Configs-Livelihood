@@ -329,17 +329,10 @@
             ],
             [
               "3",
-              "{{bom_battery_1_product}}",
-              "{{bom_battery_1_make}}",
-              "{{bom_battery_1_capacity}}",
-              "{{bom_battery_1_quantity}}"
-            ],
-            [
-              "4",
-              "{{bom_battery_2_product}}",
-              "{{bom_battery_2_make}}",
-              "{{bom_battery_2_capacity}}",
-              "{{bom_battery_2_quantity}}"
+              "{{bom_battery_product}}",
+              "{{bom_battery_make}}",
+              "{{bom_battery_capacity}}",
+              "{{bom_battery_quantity}}"
             ],
             [
               {
@@ -361,7 +354,7 @@
               }
             ],
             [
-              "5",
+              "4",
               "{{bom_mounting_structure_product}}",
               "{{bom_mounting_structure_make}}",
               "{{bom_mounting_structure_capacity}}",
@@ -387,18 +380,44 @@
               }
             ],
             [
-              "6",
+              "5",
               "{{bom_junction_protection_box_1_product}}",
               "{{bom_junction_protection_box_1_make}}",
               "{{bom_junction_protection_box_1_capacity}}",
               "{{bom_junction_protection_box_1_quantity}}"
             ],
             [
-              "7",
+              "6",
               "{{bom_junction_protection_box_2_product}}",
               "{{bom_junction_protection_box_2_make}}",
               "{{bom_junction_protection_box_2_capacity}}",
               "{{bom_junction_protection_box_2_quantity}}"
+            ],
+            [
+              {
+                "text": "Rack / Enclosure",
+                "style": "groupHeader",
+                "colSpan": 5
+              },
+              {
+                "text": ""
+              },
+              {
+                "text": ""
+              },
+              {
+                "text": ""
+              },
+              {
+                "text": ""
+              }
+            ],
+            [
+              "7",
+              "{{bom_rack_enclosure_product}}",
+              "{{bom_rack_enclosure_make}}",
+              "{{bom_rack_enclosure_capacity}}",
+              "{{bom_rack_enclosure_quantity}}"
             ],
             [
               {
